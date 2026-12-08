@@ -1,5 +1,5 @@
 # Packages the upstream vayungodara/cliproxy-rs Linux release binaries (no fork, no compile)
-# on top of ct-base-debian (ct-init as init and supervisor), and pushes a multi-arch image to GHCR.
+# on top of ct-base-debian (ct as init and supervisor), and pushes a multi-arch image to GHCR.
 # Every 6 hours: builds the latest upstream release if its image is missing.
 # Weekly: rebuilds it anyway, to pick up base image (security) updates.
 name: docker
