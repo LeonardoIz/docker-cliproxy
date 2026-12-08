@@ -1,0 +1,12 @@
+#!/bin/sh
+# Writes /data/config.yaml from /defaults/config.yaml with fresh random keys, if it is missing.
+set -eu
+[ -f /data/config.yaml ] && exit 0
+umask 077
+key() { od -An -tx1 -N24 /dev/urandom | tr -d ' \n'; }
+client="sk-$(key)"
+management="$(key)"
+printf 'CLIPROXY_CLIENT_KEY=%s\nCLIPROXY_MANAGEMENT_KEY=%s\n' "$client" "$management" > /data/keys.env
+sed -e "s/YOUR_API_KEY/\"$client\"/" -e "s/YOUR_MANAGEMENT_KEY/\"$management\"/" \
+  /defaults/config.yaml > /data/config.yaml
+echo "wrote /data/config.yaml, keys are in /data/keys.env"

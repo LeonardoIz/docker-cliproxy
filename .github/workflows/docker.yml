@@ -1,5 +1,5 @@
 # Packages the upstream vayungodara/cliproxy-rs Linux release binaries (no fork, no compile)
-# on top of the LinuxServer.io Ubuntu base, and pushes a multi-arch image to GHCR.
+# on top of ct-base-debian (ct-init as init and supervisor), and pushes a multi-arch image to GHCR.
 # Every 6 hours: builds the latest upstream release if its image is missing.
 # Weekly: rebuilds it anyway, to pick up base image (security) updates.
 name: docker
@@ -83,8 +83,6 @@ jobs:
           tags: ${{ steps.r.outputs.tags }}
           build-args: |
             CLIPROXY_RELEASE=${{ steps.r.outputs.tag }}
-            VERSION=${{ steps.r.outputs.tag }}
-            BUILD_DATE=${{ steps.r.outputs.date }}
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.url=https://github.com/${{ env.UPSTREAM }}

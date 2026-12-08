@@ -1,0 +1,7 @@
+# First start: write /data/config.yaml with random keys. Runs once, before cliproxy.
+type: oneshot
+user: app
+exec: [/usr/local/bin/cliproxy-setup]
+dirs:
+  - {path: /data, recursive: true}   # also fixes ownership of data from older images
+  - {path: /data/auth}

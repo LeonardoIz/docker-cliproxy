@@ -1,0 +1,10 @@
+exec: [cliproxy, --config, /data/config.yaml]
+user: app
+dir: /data
+env: {HOME: /data}
+depends: [config]
+# The port of the default config; change it here too if you change server.port.
+ready: {tcp: "127.0.0.1:8317", timeout: 60s}
+live: {tcp: "127.0.0.1:8317", interval: 30s}
+restart: always
+restart_limit: 5/1m

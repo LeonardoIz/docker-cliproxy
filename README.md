@@ -1,7 +1,7 @@
 # docker-cliproxy
 
 Ready-to-run Docker images for [cliproxy-rs](https://github.com/vayungodara/cliproxy-rs), for amd64 and arm64.
-They use the official release binaries on top of the [LinuxServer.io](https://www.linuxserver.io/) Ubuntu base, so there's nothing to compile.
+They use the official release binaries on top of [ct-base-debian](https://github.com/LeonardoIz/ct-base), so there's nothing to compile.
 
 ## Usage
 
@@ -26,7 +26,19 @@ The dashboard is at `http://localhost:8317/management.html`. Sign in there and c
 
 To use your own config, copy [`root/defaults/config.yaml`](root/defaults/config.yaml) to `data/config.yaml`, set your keys and start the container.
 
-`PUID`, `PGID` and `TZ` work as in any LinuxServer image.
+`PUID`, `PGID` and `TZ` work as in LinuxServer images; cliproxy runs as that user, and `/data` is chowned to it
+on start.
+
+The image has a `HEALTHCHECK`, and [ct-init](https://github.com/LeonardoIz/ct-base) restarts cliproxy if it
+crashes or stops accepting connections:
+
+```sh
+docker exec cliproxy ct-init ctl status
+docker exec cliproxy ct-init ctl logs -f cliproxy
+```
+
+If you change `server.port`, change it in
+[`root/etc/ct-init/services.d/cliproxy.yaml`](root/etc/ct-init/services.d/cliproxy.yaml) too.
 
 ## Updates
 
