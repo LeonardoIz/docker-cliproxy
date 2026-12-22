@@ -1,7 +1,7 @@
 # docker-cliproxy
 
 Ready-to-run Docker images for [cliproxy-rs](https://github.com/vayungodara/cliproxy-rs), for amd64 and arm64.
-They use the official release binaries on top of [ct-base-debian](https://github.com/LeonardoIz/ct-base), so there's nothing to compile.
+They use the official release binaries on top of [ct-base](https://github.com/LeonardoIz/ct-base), so there's nothing to compile.
 
 ## Usage
 

@@ -24,7 +24,7 @@ RUN set -eu; \
   install -D -m 0755 "${NAME}/cliproxy" /out/cliproxy
 
 # glibc base: native plugins are Go c-shared libraries built for glibc, which musl cannot dlopen.
-FROM ghcr.io/leonardoiz/ct-base-debian:0.2
+FROM ghcr.io/leonardoiz/ct-base:0.4-debian
 COPY --from=fetch /out/cliproxy /usr/local/bin/cliproxy
 COPY root/ /
 RUN ["ct", "check"]
